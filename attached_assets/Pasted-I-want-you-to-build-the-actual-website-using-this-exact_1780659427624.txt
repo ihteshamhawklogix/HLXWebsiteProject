@@ -1,0 +1,145 @@
+I want you to build the actual website using this exact stack:
+
+Next.js 15
+JavaScript only
+App Router
+Tailwind CSS
+src directory
+
+Strict rules:
+
+Do not use TypeScript.
+Do not create React + Vite.
+Do not switch framework unless I ask.
+Build a proper multi-page website, not only one landing page.
+Keep pages SEO-friendly using Next.js metadata.
+Use reusable components for repeated UI.
+Keep Navbar and Footer as global layout components.
+Keep page sections separated and easy to make dynamic later.
+Use clean file/folder structure.
+Keep UI/UX polished, responsive, and production-ready.
+
+Headless WordPress plan:
+
+WordPress will be used as CMS/backend later.
+For now, build static UI/content unless I provide APIs.
+Later we will connect page sections from Headless Sections Builder.
+Do not hardcode structure in a way that makes headless conversion difficult.
+Do not include Header/Footer inside page section importer JSON later.
+Header/Footer will come from Header Settings, Footer Settings, and Menus APIs later.
+
+When I provide the real website prompt:
+
+Follow the content, pages, design direction, screenshots, and reference site I provide.
+If something is unclear, make a sensible professional assumption and continue.
+Keep output code clean and build-safe.
+
+Website Details:
+
+Build a complete multi-page Next.js website based on this existing WordPress website:
+
+https://hlxstaffing.com/
+
+Use the same overall content, branding direction, logo, colors, layout style, and business positioning from the existing WordPress website. The goal is to recreate the website as a polished, modern, responsive, production-ready Next.js website while keeping it easy to connect with a Headless WordPress CMS later.
+
+Important requirements:
+
+Website Content and Branding
+Use the existing website content from https://hlxstaffing.com/
+Use the same logo from the existing website.
+Keep the brand identity consistent with the original website.
+Use the same type of messaging, tone, service positioning, and call-to-action style.
+Improve the UI/UX where needed, but do not change the business meaning or brand direction.
+Pages and Sitemap
+Create all main pages that currently exist on the WordPress website.
+Check the header menu, footer links, and any visible internal pages on the reference website.
+Build a proper multi-page structure in Next.js App Router.
+Each page should have its own route inside the src/app directory.
+Do not make only a single landing page.
+If the website has service pages, about pages, contact pages, blog/news pages, industry pages, or any other menu pages, create those pages as separate routes.
+Header and Navigation
+Recreate the header/navigation based on the existing WordPress website.
+The header menu should include the same menu items as the original website.
+If the original website has dropdown menus, create the same dropdown menu structure.
+Dropdowns should work smoothly on desktop.
+On mobile, the navigation should collapse into a polished responsive mobile menu.
+Keep the Navbar as a reusable global component inside the layout, not inside individual page sections.
+Footer
+Recreate the footer using the same type of links, company details, and branding from the existing website.
+Footer should be responsive and clean.
+Keep the Footer as a reusable global component inside the layout.
+Do not duplicate footer code inside pages.
+Design and UI/UX
+Make the design clean, professional, modern, and responsive.
+Keep the style close to the original website, but improve spacing, section layout, typography, and mobile responsiveness where needed.
+Use Tailwind CSS for styling.
+Use reusable UI components such as buttons, cards, section headings, containers, dropdown menus, and CTA blocks.
+Make sure all pages look complete and not empty.
+Add professional fallback content where the original website has limited content, while keeping it aligned with the business.
+SEO
+Use Next.js metadata for every page.
+Add proper page titles and descriptions.
+Keep headings structured properly with H1, H2, and H3 where appropriate.
+Use semantic HTML where possible.
+Make pages SEO-friendly and crawlable.
+Folder and Component Structure
+Use a clean structure similar to this:
+
+src/
+app/
+layout.js
+page.js
+about/
+page.js
+contact/
+page.js
+services/
+page.js
+service-slug/
+page.js
+components/
+layout/
+Navbar.js
+Footer.js
+ui/
+Button.js
+Container.js
+SectionHeading.js
+Card.js
+sections/
+HeroSection.js
+CTASection.js
+ServicesSection.js
+AboutSection.js
+data/
+navigation.js
+siteData.js
+services.js
+pages.js
+
+The exact structure can be improved if needed, but it must remain clean, reusable, and easy to convert to dynamic Headless WordPress data later.
+
+Headless WordPress Future Compatibility
+Keep page content and repeated data in data files where practical.
+Do not hardcode repeated menu/service/card data directly inside many components.
+Structure sections in a way that they can later be replaced by API data.
+Keep Header and Footer separate from page section content.
+Do not create a structure that makes future API integration difficult.
+Assume that later the content may come from WordPress menus, Header Settings API, Footer Settings API, and Headless Sections Builder API.
+Build Safety
+Use JavaScript only.
+Do not use TypeScript.
+Do not create a Vite project.
+Use Next.js 15 with App Router.
+Use Tailwind CSS.
+Use the src directory.
+Make sure the code is clean and build-safe.
+Avoid broken imports.
+Avoid missing components.
+Avoid placeholder routes that do not render properly.
+Make sure the final website can run with npm run dev.
+Final Output
+Provide the complete code/files needed for the project.
+Make sure all components, pages, data files, and styling are included.
+Use professional assumptions wherever something is unclear from the reference website.
+The final result should be a complete Next.js multi-page website inspired by and based on https://hlxstaffing.com/

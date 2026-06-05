@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Sample Website"
+title = "HLX Staffing"
 version = "1.0.0"
 id = "artifacts/web"
 router = "path"

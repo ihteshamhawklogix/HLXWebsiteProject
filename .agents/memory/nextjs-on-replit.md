@@ -17,3 +17,11 @@ The platform's web artifact template is React + Vite. There is no Next.js artifa
 
 **How to apply:** Not all versions are blocked — it's per-version. Probe tarballs before pinning:
 `curl -s -o /dev/null -w "%{http_code}\n" http://package-firewall.replit.local/npm/next/-/next-<version>.tgz` and pick one returning 200. (As of 2026-06: 15.2.8, 15.4.10, 15.5.19 were allowed; 15.0.7, 15.3.5, 15.4.x patch, 15.5.4, 14.2.15 were blocked.) The same firewall applies to any package, so use this probe technique whenever an install 403s.
+
+## Stale dev-server manifest → CSS/JS 404 (unstyled page)
+**Symptom:** After many hot reloads (lots of edits in a session), a route renders completely unstyled — a screenshot shows a giant unsized SVG icon — and the browser/curl 404s `/_next/static/css/app/layout.css` and `/_next/static/chunks/main-app.js`, *even though another route loading the same `layout.css` renders fine*. It is NOT a code bug.
+**Why:** The Next dev server's in-memory build manifest goes stale and the HTML references chunk names it no longer serves.
+**How to apply:** Don't chase it in code. `restart_workflow` the web app, then warm-compile the route (`curl` it once) before screenshotting; assets return 200 and styling loads. Also: `next build` from bash collides with the running dev workflow (both write `.next`) and gets killed — verify routes via the dev server (curl through `localhost:80`) instead of building.
+
+## Next.js 15 async dynamic params
+In Next 15, dynamic-route `params` is a Promise. `await params` in BOTH the page component and `generateMetadata` (make them `async`). Using `params.slug` synchronously logs an error and will break in a future major.
