@@ -1,0 +1,1 @@
+- [Next.js on Replit](nextjs-on-replit.md) — no Next.js artifact type; scaffold react-vite then convert. Package firewall 403s some `next` versions — probe tarballs before pinning.

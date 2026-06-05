@@ -1,45 +1,55 @@
-# [Project name]
+# Sample Website (Next.js)
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A simple multi-page sample website built to confirm the Next.js stack before the real project begins.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- The `web` app runs automatically via its workflow (`artifacts/web: web`) on the assigned `PORT`, served at `/`
+- `pnpm --filter @workspace/web run dev` — run the Next.js dev server
+- `pnpm --filter @workspace/web run build` — production build
+- `pnpm --filter @workspace/web run start` — run the production server
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Next.js 15 (App Router)
+- JavaScript only (no TypeScript)
+- Tailwind CSS v3
+- `src/` directory layout
+- pnpm workspaces
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/web/src/app/` — App Router pages
+  - `page.js` — Home (`/`)
+  - `about/page.js` — About (`/about`)
+  - `services/page.js` — Services (`/services`)
+  - `contact/page.js` — Contact (`/contact`)
+  - `not-found.js` — 404 Not Found page
+  - `layout.js` — root layout (wraps every page with Navbar + Footer)
+  - `globals.css` — global styles and Tailwind directives
+- `artifacts/web/src/components/` — reusable components
+  - `Navbar.js`, `Footer.js`, `Button.js`, `PageHeader.js`, `SectionHeader.js`, `CTASection.js`
+- `artifacts/web/tailwind.config.js` — Tailwind theme (brand colors, fonts)
+- `artifacts/web/next.config.mjs` — Next.js config (allows the proxied preview origin)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- This `web` artifact was scaffolded via the standard tooling, then converted to a manual Next.js 15 app per user request (the platform's default web template is React + Vite).
+- Next.js binds to the workflow-provided `PORT`; `next.config.mjs` whitelists the Replit preview domain via `allowedDevOrigins` so HMR works through the proxied iframe.
+- A specific `next` version is pinned because the package firewall blocks some `next` releases (CVE-flagged).
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A basic SaaS/company-style marketing site with Home, About, Services, and Contact pages plus a 404 page. All content is placeholder, structured to be easy to replace.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Use Next.js (not React + Vite), JavaScript only (no TypeScript), App Router, Tailwind CSS, and a `src/` directory.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Some `next` versions return 403 from the package firewall. If install fails, pick a non-blocked patch version (test with a tarball `curl` against `package-firewall.replit.local`).
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure and package details
