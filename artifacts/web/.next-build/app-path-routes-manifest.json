@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/faq/page": "/faq",
+  "/about-us/page": "/about-us",
+  "/contact-us/page": "/contact-us",
+  "/industries/page": "/industries",
+  "/page": "/",
+  "/privacy-policy/page": "/privacy-policy",
+  "/services/page": "/services",
+  "/careers/page": "/careers",
+  "/industries/[slug]/page": "/industries/[slug]",
+  "/services/[slug]/page": "/services/[slug]"
+}
